@@ -1,0 +1,81 @@
+name: CICD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  CICD:
+    runs-on: [adn]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.ADN_SECRET_FOEZ_PAT }}
+          ref: ${{ github.head_ref }}
+
+      - name: Process tagged files
+        id: tagged-files
+        timeout-minutes: 60
+        shell: bash
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          directive_regex='^[[:space:]]*(//|#|--|/\*+|\*+)?[[:space:]]*@nemotron\b'
+          workflow_file="./.github/workflows/nemotron-tag.yml"
+          mapfile -d '' files < <(
+            grep -RIlZ --exclude-dir=.git --exclude-dir=.github --exclude-dir=document --exclude-dir=submodule -E "$directive_regex" . |
+              while IFS= read -r -d '' file; do
+                if [ "$file" != "$workflow_file" ]; then
+                  printf '%s\0' "$file"
+                fi
+              done || true
+          )
+          if [ "${#files[@]}" -gt 0 ]; then
+            printf '%s\0' "${files[@]}" > tagged-files.txt
+            while IFS= read -r -d '' file; do
+              echo "Processing file: $file"
+              python -u .github/nemotron.py "$file" -o output.foez
+              mv output.foez "$file"
+              echo "" >> "$file"
+              rm -rf __pycache__
+            done < tagged-files.txt
+          fi
+          rm -rf tagged-files.txt
+
+      - name: Submodule Update
+        shell: bash
+        run: |
+          git submodule update --init --depth 1 || true
+
+      - name: Update Documentations & Lists
+        shell: bash
+        run: |
+          make update_doc_list
+
+      - name: Commit and push changes
+        shell: bash
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          source /tools/Xilinx/Vivado/2024.2/.settings64-Vivado.sh
+          echo "TARGET_BRANCH:${TARGET_BRANCH}"
+          git config user.name "Foez Ahmed"
+          git config user.email "foez.official@gmail.com"
+          git add .
+          git restore --staged submodule || true
+          git commit -m "auto-update" || make regression
+          git push origin "HEAD:refs/heads/${TARGET_BRANCH}"
+
+      - name: Fail if regression issues
+        shell: bash
+        run: |
+          touch ./log/ci_issues.log
+          [[ -s ./log/ci_issues.log ]] && exit 1 || exit 0
+
+
