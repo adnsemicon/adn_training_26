@@ -40,7 +40,6 @@
 [`adn_common_pipeline_assertion`](https://github.com/adnsemicon/adn_common/blob/main/document/assertion/adn_common_pipeline_assertion.md)
 [`adn_common_pipeline_join_assertion`](https://github.com/adnsemicon/adn_common/blob/main/document/assertion/adn_common_pipeline_join_assertion.md)
 [`adn_common_pipeline_split_assertion`](https://github.com/adnsemicon/adn_common/blob/main/document/assertion/adn_common_pipeline_split_assertion.md)
-[`adn_common_valid_ready_checker`](https://github.com/adnsemicon/adn_common/blob/main/document/assertion/adn_common_valid_ready_checker.md)
 
 ## INTERFACE
 [`dummy_interface`](document/interface/dummy_interface.md)

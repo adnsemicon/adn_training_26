@@ -1,1 +1,1 @@
-ci_simulate dummy_tb default 0
+ci_simulate adn_training_26_apb3_slave_tb all 1
