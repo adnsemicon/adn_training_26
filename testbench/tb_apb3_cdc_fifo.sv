@@ -12,7 +12,7 @@
 `timescale 1ns/1ps
 `include "apb3_regs.svh"
 
-module tb_apb3_cdc;
+module tb_apb3_cdc_fifo;
   logic pclk = 0, clk2 = 0, presetn = 0, rst2_n = 0;
   int errors = 0;
   logic [15:0] d;
@@ -23,7 +23,7 @@ module tb_apb3_cdc;
 
   apb3_if apb (.pclk(pclk), .presetn(presetn));
 
-  apb3_cdc_top dut (
+  apb3_cdc_fifo_top dut (
       .pclk, .presetn, .clk2, .rst2_n,
       .psel(apb.psel), .penable(apb.penable), .pwrite(apb.pwrite), .paddr(apb.paddr),
       .pwdata(apb.pwdata), .prdata(apb.prdata), .pready(apb.pready), .pslverr(apb.pslverr));
