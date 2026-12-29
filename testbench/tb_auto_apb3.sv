@@ -87,7 +87,7 @@ Example usage:
 
 */
 
-module ;
+module tb_auto_apb3;
 
   `TESTBENCH_SETUP
 
