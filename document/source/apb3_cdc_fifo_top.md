@@ -19,7 +19,7 @@ Author: Meheerin Binta Alam Sharmi (alammeheerin@gmail.com)
 
 Both FIFOs are instances of `adn_common_cdc_fifo`, which uses Gray-coded pointers and two-stage synchronizers.
 
-![Algorithm of apb3_cdc_fifo_top](apb3_algo.drawio.svg)
+![Algorithm of apb3_cdc_fifo_top](apb3_algo.svg)
 
 ## 3. Files
 
