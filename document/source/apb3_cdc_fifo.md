@@ -71,7 +71,8 @@ The FIFO has no flush port, so flush uses its reset pins.
 Assertions: `a_setup_access`, `a_stable`, `a_enable` (in `apb3_if.sv`) and `a_lb_stable` (in the testbench).
 
 The linear testbench checks reset status, filling 8 words, ordered readback, full and empty errors, flush, CTRL read-back, read-only STAT and data after flush.
-
+## Result of Verificaion
+![Testbench Terminal Output](tb_apb3.png)
 ## 8. Files and simulation
 | File | Content |
 |---|---|
