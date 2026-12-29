@@ -1,0 +1,82 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Tue Dec 29 07:21:49 2026
+[*]
+[dumpfile] "Z:\APB_SLAVE_PRO_MAX\adn_training_26\build\adn_training_26_apb3_slave_tb.vcd"
+[dumpfile_mtime] "Tue Dec 29 07:12:06 2026"
+[dumpfile_size] 54622
+[savefile] "Z:\APB_SLAVE_PRO_MAX\adn_training_26\wcfg\adn_training_26_apb3_slave_tb.gtkw"
+[timestart] 2029
+[size] 1536 841
+[pos] -1 -1
+*-4.635886 2117 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] adn_training_26_apb3_slave_tb.
+[treeopen] adn_training_26_apb3_slave_tb.apb_if.
+[treeopen] adn_training_26_apb3_slave_tb.dut.
+[treeopen] adn_training_26_apb3_slave_tb.dut.u_fifo_out.
+[sst_width] 197
+[signals_width] 198
+[sst_expanded] 1
+[sst_vpaned_height] 238
+@800200
+-APB_interface
+@28
+[color] 3
+adn_training_26_apb3_slave_tb.apb_if.presetn
+[color] 3
+adn_training_26_apb3_slave_tb.apb_if.pclk
+adn_training_26_apb3_slave_tb.apb_if.psel
+adn_training_26_apb3_slave_tb.apb_if.penable
+adn_training_26_apb3_slave_tb.apb_if.paddr[1:0]
+adn_training_26_apb3_slave_tb.apb_if.pwrite
+@22
+adn_training_26_apb3_slave_tb.apb_if.pwdata[15:0]
+@28
+adn_training_26_apb3_slave_tb.apb_if.pready
+adn_training_26_apb3_slave_tb.apb_if.pslverr
+@22
+adn_training_26_apb3_slave_tb.apb_if.prdata[15:0]
+@1000200
+-APB_interface
+@c00200
+-D-i
+@28
+adn_training_26_apb3_slave_tb.dut.u_fifo_out.data_in_arst_ni
+adn_training_26_apb3_slave_tb.dut.u_fifo_out.data_in_clk_i
+adn_training_26_apb3_slave_tb.dut.u_fifo_out.data_in_count_o[2:0]
+@22
+adn_training_26_apb3_slave_tb.dut.u_fifo_out.data_in_i[15:0]
+@28
+adn_training_26_apb3_slave_tb.dut.u_fifo_out.data_in_ready_o
+adn_training_26_apb3_slave_tb.dut.u_fifo_out.data_in_valid_i
+@1401200
+-D-i
+@c00200
+-d_m
+@28
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_in_arst_ni
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_in_clk_i
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_in_count_o[2:0]
+@22
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_in_i[15:0]
+@28
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_in_ready_o
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_in_valid_i
+@1401200
+-d_m
+@800200
+-d_o
+@28
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_out_arst_ni
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_out_clk_i
+@22
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_out_o[15:0]
+@28
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_out_valid_o
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_out_ready_i
+@29
+adn_training_26_apb3_slave_tb.dut.u_fifo_in.data_out_count_o[2:0]
+@1000200
+-d_o
+[pattern_trace] 1
+[pattern_trace] 0
