@@ -310,18 +310,18 @@ module apb3_cdc_fifo_top_tb;
                ("STAT check: exp=0x%04h (in=%0d out=%0d) got=0x%04h", exp, c_in, c_out, value));
   endtask
 
-  `include "tests/tc_001_reset.svh"
-  `include "tests/tc_002_single_transfer.svh"
-  `include "tests/tc_003_burst_fill_drain.svh"
-  `include "tests/tc_004_overflow.svh"
-  `include "tests/tc_005_underflow.svh"
-  `include "tests/tc_006_mid_transfer_reset.svh"
-  `include "tests/tc_007_concurrent_random.svh"
-  `include "tests/tc_008_stress_back_to_back.svh"
-  `include "tests/tc_009_corner_cases.svh"
-  `include "tests/tc_010_flush.svh"
-  `include "tests/tc_011_illegal_access.svh"
-  `include "tests/tc_012_clock_ratios.svh"
+  `include "apb3_tests/tc_001_reset.svh"
+  `include "apb3_tests/tc_002_single_transfer.svh"
+  `include "apb3_tests/tc_003_burst_fill_drain.svh"
+  `include "apb3_tests/tc_004_overflow.svh"
+  `include "apb3_tests/tc_005_underflow.svh"
+  `include "apb3_tests/tc_006_mid_transfer_reset.svh"
+  `include "apb3_tests/tc_007_concurrent_random.svh"
+  `include "apb3_tests/tc_008_stress_back_to_back.svh"
+  `include "apb3_tests/tc_009_corner_cases.svh"
+  `include "apb3_tests/tc_010_flush.svh"
+  `include "apb3_tests/tc_011_illegal_access.svh"
+  `include "apb3_tests/tc_012_clock_ratios.svh"
 
   // Runs all test cases in sequence
   task automatic run_all();
