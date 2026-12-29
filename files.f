@@ -1,0 +1,8 @@
+interface/apb3_if.sv
+submodule/adn_common/source/adn_common_synchronizer.sv
+submodule/adn_common/source/adn_common_bin_to_gray.sv
+submodule/adn_common/source/adn_common_gray_to_bin.sv
+submodule/adn_common/source/adn_common_dual_port_bram.sv
+submodule/adn_common/source/adn_common_cdc_fifo.sv
+source/apb3_cdc_top.sv
+testbench/tb_apb3_cdc.sv
