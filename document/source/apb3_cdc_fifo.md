@@ -10,81 +10,88 @@
 
 
 
-# APB3 CDC FIFO Loopback
 
-An APB3 slave that sends data from `pclk` to `clk2` through one CDC FIFO, loops it back, and returns it through a second.
+## 1. Overview
+`apb3_cdc_fifo_top` is an APB3 slave. Data written to `DOUT` crosses from `pclk` to `clk2` through a TX CDC FIFO, loops back, returns through an RX CDC FIFO, and is read from `DIN`.
 
-Diagram: [apb3_cdc_fifo.drawio](apb3_cdc_fifo.drawio)
 
-## Files
-| File | Content |
-|---|---|
-| source/apb3_cdc_top.sv | Registers, FIFOs, loopback, flush |
-| include/apb3_regs.svh | Register addresses |
-| interface/apb3_if.sv | APB3 interface and protocol assertions |
-| testbench/tb_apb3_cdc.sv | Linear testbench |
-| files.f, run_vivado.sh | Vivado simulation |
 
-## Top ports
-| Port | Direction | Width | Description |
+----------------------------
+![Architecture](apb3_cdc_fifo.svg)----------------------------
+
+## 2. Ports
+| Port | Dir | Width | Description |
 |---|---|---|---|
-| pclk, presetn | in | 1 | APB clock (100 MHz), active-low reset |
-| clk2, rst2_n | in | 1 | Second clock (33 MHz), active-low reset |
+| pclk | in | 1 | APB clock, 100 MHz in the testbench |
+| presetn | in | 1 | APB reset, active low |
+| clk2 | in | 1 | Second clock, 33 MHz in the testbench |
+| rst2_n | in | 1 | Second reset, active low |
 | psel, penable, pwrite | in | 1 | APB control |
 | paddr | in | 2 | Register address |
 | pwdata | in | 16 | Write data |
 | prdata | out | 16 | Read data |
-| pready | out | 1 | Always 1 |
+| pready | out | 1 | Always 1 (no wait states) |
 | pslverr | out | 1 | Transfer error |
 
-## Registers
-| Address | Name | Access | Bits |
+## 3. Registers
+| paddr | Name | Access | Bits |
 |---|---|---|---|
-| 0 | CTRL | RW | [0] flush |
+| 0 | CTRL | RW | [0] flush; other bits read 0 |
 | 1 | STAT | RO | [3:0] count, [6:4] count_out, [9:7] count_in |
-| 2 | DOUT | WO | [15:0] push to TX FIFO |
+| 2 | DOUT | WO | [15:0] push to TX FIFO; reads 0 |
 | 3 | DIN | RO | [15:0] pop from RX FIFO |
 
-`pslverr` is raised for a DOUT write when TX is full, a DIN read when RX is empty, or either one while the FIFOs are in reset.
+Writes to STAT and DIN are ignored. `count = count_out + count_in` (0 to 8) and can be briefly inexact while data crosses clocks.
 
-## Submodule
-Two instances of `adn_common_cdc_fifo` (`DATA_WIDTH = 16`, `FIFO_SIZE = 2`, depth 4).
+## 4. Errors
+`pslverr = 1` in the access phase for:
+- a DOUT write when the TX FIFO is full or `fifo_ok = 0`
+- a DIN read when the RX FIFO is empty or `fifo_ok = 0` (returns 0)
 
-| FIFO pin | u_tx | u_rx |
-|---|---|---|
-| data_in_i | pwdata | lb_data |
-| data_in_valid_i | push | lb_valid |
-| data_in_ready_o | wr_ready | lb_ready |
-| data_in_clk_i | pclk | clk2 |
-| data_in_count_o | count_out | unused |
-| data_out_o | lb_data | rd_data |
-| data_out_valid_o | lb_valid | rd_valid |
-| data_out_ready_i | lb_ready | pop |
-| data_out_clk_i | clk2 | pclk |
-| data_out_count_o | unused | count_in |
-| data_in_arst_ni, data_out_arst_ni | fifo_ok | fifo_ok |
+## 5. FIFOs
+Two instances of `adn_common_cdc_fifo` from the submodule, with `DATA_WIDTH = 16` and `FIFO_SIZE = 2` (depth 4 each).
 
-`count = count_out + count_in` (0 to 8). It can be briefly inexact while data crosses clocks.
+| Instance | Write clock | Read clock | Count used |
+|---|---|---|---|
+| u_tx | pclk | clk2 | data_in_count_o → count_out |
+| u_rx | clk2 | pclk | data_out_count_o → count_in |
 
-## Reset and flush
-The FIFO has no flush port. `arst_n = presetn & rst2_n & ~flush` resets the FIFOs. Release passes through two `adn_common_synchronizer` stages (clk2, then pclk) to produce `fifo_ok`. Write `CTRL = 0` to end a flush and allow a few cycles before new traffic.
+The loopback connects the u_tx output to the u_rx input with a valid/ready handshake.
 
-## Assertions
-| Name | Check |
+## 6. Reset and flush
+The FIFO has no flush port, so flush uses its reset pins.
+
+1. `arst_n = presetn & rst2_n & ~flush`
+2. `u_sync_clk2` (2 flip-flops) produces `clk2_ok`.
+3. `u_sync_pclk` (2 flip-flops) produces `fifo_ok`.
+
+`fifo_ok` falls immediately and rises after both clocks have seen the release. Write `CTRL = 0` to end a flush. `STAT` reads 0 while the FIFOs are empty.
+
+## 7. Verification
+Assertions: `a_setup_access`, `a_stable`, `a_enable` (in `apb3_if.sv`) and `a_lb_stable` (in the testbench).
+
+The linear testbench checks reset status, filling 8 words, ordered readback, full and empty errors, flush, CTRL read-back, read-only STAT and data after flush.
+
+## 8. Files and simulation
+| File | Content |
 |---|---|
-| a_setup_access | Access phase follows setup |
-| a_stable | Address, control, write data stay stable |
-| a_enable | penable only with psel |
-| a_lb_stable | Loopback data holds while stalled |
+| source/apb3_cdc_fifo_top.sv | Top module |
+| include/apb3_regs.svh | Register addresses |
+| interface/apb3_if.sv | APB3 interface |
+| testbench/tb_apb3_cdc_fifo.sv | Testbench |
+| files.f | Source list |
+| run_vivado.sh | Vivado simulation script |
 
-## Testbench
-Covers reset status, 8-word fill and ordered readback, full and empty errors, flush, CTRL WARL, read-only STAT, and data after flush.
+Simulator: Vivado (xsim), run from the VS Code terminal in the project folder.
 
-## Simulation
 ```bash
+source /tools/Xilinx/Vivado/2024.1/settings64.sh   # adjust path and version
 sh run_vivado.sh
 ```
-Expected: `ALL TESTS PASSED`.
 
-## Assumptions
-16-bit APB data, 33 MHz second clock, register order 0 to 3.
+The script runs `xvlog`, `xelab` and `xsim`. Expected last test message: `ALL TESTS PASSED`.
+
+## 9. Assumptions and limitations
+- 16-bit APB data, 33 MHz second clock and register order 0 to 3 are assumed.
+- `fifo_ok` is released in the pclk domain, so its release is not synchronous to clk2. No data should be in flight at that moment.
+- CDC timing constraints are not included.
