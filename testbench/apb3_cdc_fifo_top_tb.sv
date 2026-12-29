@@ -150,26 +150,24 @@ module apb3_cdc_fifo_top_tb;
         if (flush_on) expected_q.delete();
       end else if (pwrite && paddr == ADDR_DOUT && !flush_on) begin
         if (pslverr) begin
-          `NOTE_CASE(expected_q.size() == CAPACITY)  // refused only when full
+          `NOTE_CASE(expected_q.size() == CAPACITY, 1,
+                     ("SB DOUT write refused: q_size=%0d exp=%0d", expected_q.size(), CAPACITY));
         end else begin
           expected_q.push_back(pwdata);
           data_cov_inst.sample(pwdata);
-          `NOTE_CASE(expected_q.size() <= CAPACITY)
+          `NOTE_CASE(expected_q.size() <= CAPACITY, 1,
+                     ("SB DOUT write accepted: data=0x%04h q_size=%0d", pwdata, expected_q.size()));
         end
       end else if (!pwrite && paddr == ADDR_DIN && !flush_on) begin
         if (pslverr) begin
-          `NOTE_CASE(expected_q.size() == 0)  // refused only when empty
+          `NOTE_CASE(expected_q.size() == 0, 1,
+                     ("SB DIN read refused: q_size=%0d exp=0", expected_q.size()));
         end else if (expected_q.size() > 0) begin
           automatic logic [DATA_WIDTH-1:0] exp = expected_q.pop_front();
-          if (`DEBUG) $display("[INFO] Read exp=0x%04h got=0x%04h [%0t]", exp, prdata, $realtime);
-          if (prdata !== exp) begin
-            $display("[FAIL] Read data mismatch: exp=0x%04h got=0x%04h [%0t]", exp, prdata,
-                     $realtime);
-          end
-          `NOTE_CASE(prdata === exp)
+          `NOTE_CASE(prdata === exp, 1,
+                     ("SB DIN read: exp=0x%04h got=0x%04h", exp, prdata));
         end else begin
-          $display("[FAIL] Read succeeded with scoreboard empty [%0t]", $realtime);
-          `NOTE_CASE(1'b0)
+          `NOTE_CASE(1'b0, 0, ("SB DIN read succeeded with scoreboard empty"));
         end
       end
     end
@@ -178,7 +176,8 @@ module apb3_cdc_fifo_top_tb;
   // APB protocol check: PSLVERR only in the completing cycle
   always @(posedge pclk) begin
     if (presetn && pslverr) begin
-      `NOTE_CASE(psel && penable && pready)
+      `NOTE_CASE(psel && penable && pready, 1,
+                 ("APB PSLVERR timing: psel=%0b penable=%0b pready=%0b", psel, penable, pready));
     end
   end
 
@@ -229,8 +228,8 @@ module apb3_cdc_fifo_top_tb;
     #20ns;
     psel = 1'b1;  // look at STAT while still in reset
     #10ns;
-    `NOTE_CASE(prdata === '0)
-    `NOTE_CASE(pslverr === 1'b0)
+    `NOTE_CASE(prdata === '0, 0, ("Reset prdata=0x%04h exp=0x0000", prdata));
+    `NOTE_CASE(pslverr === 1'b0, 0, ("Reset pslverr=%0b exp=0", pslverr));
     psel = 1'b0;
     #20ns;
     presetn = 1'b1;
@@ -257,7 +256,8 @@ module apb3_cdc_fifo_top_tb;
       last_waits++;
       @(posedge pclk);
     end
-    `NOTE_CASE(pready === 1'b1)  // no hang
+    `NOTE_CASE(pready === 1'b1, 1,
+               ("APB xfer ready: wr=%0b addr=0x%0h waits=%0d", wr, addr, last_waits));
     rdata    = prdata;
     last_err = pslverr;
     @(negedge pclk);
@@ -269,239 +269,59 @@ module apb3_cdc_fifo_top_tb;
   task automatic write_word(input logic [DATA_WIDTH-1:0] value);
     logic [DATA_WIDTH-1:0] unused;
     apb_xfer(1'b1, ADDR_DOUT, value, unused);
-    `NOTE_CASE(last_err === 1'b0)
+    `NOTE_CASE(last_err === 1'b0, 1, ("DOUT write ok: data=0x%04h err=%0b", value, last_err));
   endtask
 
   // Write DOUT, must be refused
   task automatic try_write(input logic [DATA_WIDTH-1:0] value);
     logic [DATA_WIDTH-1:0] unused;
     apb_xfer(1'b1, ADDR_DOUT, value, unused);
-    `NOTE_CASE(last_err === 1'b1)
+    `NOTE_CASE(last_err === 1'b1, 1, ("DOUT write refused: data=0x%04h err=%0b", value, last_err));
   endtask
 
   // Read DIN, must succeed (data is checked by the scoreboard)
   task automatic read_word(output logic [DATA_WIDTH-1:0] value);
     apb_xfer(1'b0, ADDR_DIN, '0, value);
-    `NOTE_CASE(last_err === 1'b0)
+    `NOTE_CASE(last_err === 1'b0, 1, ("DIN read ok: data=0x%04h err=%0b", value, last_err));
   endtask
 
   // Read DIN, must be refused
   task automatic try_read();
     logic [DATA_WIDTH-1:0] value;
     apb_xfer(1'b0, ADDR_DIN, '0, value);
-    `NOTE_CASE(last_err === 1'b1)
-    `NOTE_CASE(value === '0)
+    `NOTE_CASE(last_err === 1'b1, 1, ("DIN read refused: err=%0b", last_err));
+    `NOTE_CASE(value === '0, 1, ("DIN refused rdata=0x%04h exp=0x0000", value));
   endtask
 
   task automatic write_ctrl(input logic [DATA_WIDTH-1:0] value);
     logic [DATA_WIDTH-1:0] unused;
     apb_xfer(1'b1, ADDR_CTRL, value, unused);
-    `NOTE_CASE(last_err === 1'b0)
+    `NOTE_CASE(last_err === 1'b0, 1, ("CTRL write ok: data=0x%04h err=%0b", value, last_err));
   endtask
 
   // STAT = {count_in[9:7], count_out[6:4], total[3:0]}
   task automatic check_stat(input int c_in, input int c_out);
     logic [DATA_WIDTH-1:0] value;
+    logic [DATA_WIDTH-1:0] exp;
+    exp = DATA_WIDTH'((c_in << 7) | (c_out << 4) | (c_in + c_out));
     apb_xfer(1'b0, ADDR_STAT, '0, value);
-    `NOTE_CASE(last_err === 1'b0)
-    `NOTE_CASE(value === DATA_WIDTH'((c_in << 7) | (c_out << 4) | (c_in + c_out)))
+    `NOTE_CASE(last_err === 1'b0, 1, ("STAT read ok: err=%0b", last_err));
+    `NOTE_CASE(value === exp, 0,
+               ("STAT check: exp=0x%04h (in=%0d out=%0d) got=0x%04h", exp, c_in, c_out, value));
   endtask
 
-  // TC_001: Reset assertion and de-assertion verification
-  task automatic tc_reset();
-    logic [DATA_WIDTH-1:0] value;
-    apply_reset();
-    apb_xfer(1'b0, ADDR_CTRL, '0, value);
-    `NOTE_CASE(value === '0)
-    `NOTE_CASE(last_waits == 0)
-    check_stat(0, 0);
-  endtask
-
-  // TC_002: Single word loopback
-  task automatic tc_single_transfer();
-    automatic logic [DATA_WIDTH-1:0] patterns[4] = '{16'h0000, 16'h5555, 16'hAAAA, 16'hFFFF};
-    logic [DATA_WIDTH-1:0] rd_data;
-    apply_reset();
-
-    for (int p = 0; p < 4; p++) begin
-      write_word(patterns[p]);
-      read_word(rd_data);
-      `NOTE_CASE(rd_data === patterns[p])
-      `NOTE_CASE(last_waits > 0)  // data was still crossing
-      settle();
-      check_stat(0, 0);
-    end
-  endtask
-
-  // TC_003: Fill all 8 slots and drain
-  task automatic tc_burst_fill_drain();
-    logic [DATA_WIDTH-1:0] rd_data;
-    apply_reset();
-
-    for (int i = 0; i < 3; i++) write_word(16'h1000 + 16'(i));
-    settle();
-    check_stat(3, 0);  // unequal counts
-    for (int i = 3; i < CAPACITY; i++) write_word(16'h1000 + 16'(i));
-    settle();
-    check_stat(4, 4);
-
-    for (int i = 0; i < CAPACITY; i++) read_word(rd_data);
-    settle();
-    check_stat(0, 0);
-    `NOTE_CASE(expected_q.size() == 0)
-  endtask
-
-  // TC_004: Overflow protection
-  task automatic tc_overflow();
-    logic [DATA_WIDTH-1:0] rd_data;
-    apply_reset();
-
-    for (int i = 0; i < CAPACITY; i++) write_word(16'h2000 + 16'(i));
-    settle();
-    try_write(16'hDEAD);
-    `NOTE_CASE(last_waits == STUCK_CYCLES)
-    check_stat(4, 4);
-
-    for (int i = 0; i < CAPACITY; i++) begin
-      read_word(rd_data);
-      `NOTE_CASE(rd_data === 16'h2000 + 16'(i))
-    end
-  endtask
-
-  // TC_005: Underflow protection
-  task automatic tc_underflow();
-    apply_reset();
-    try_read();
-    `NOTE_CASE(last_waits == STUCK_CYCLES)
-    check_stat(0, 0);
-  endtask
-
-  // TC_006: Reset with data stored and clean recovery
-  task automatic tc_mid_transfer_reset();
-    logic [DATA_WIDTH-1:0] rd_data;
-    apply_reset();
-    for (int i = 0; i < 5; i++) write_word(16'h3000 + 16'(i));
-
-    apply_reset();
-    check_stat(0, 0);
-    try_read();
-
-    write_word(16'h55AA);
-    read_word(rd_data);
-    `NOTE_CASE(rd_data === 16'h55AA)
-  endtask
-
-  // TC_007: Randomized mixed traffic (one APB master, so transfers are interleaved)
-  task automatic tc_concurrent_random();
-    localparam int NUM_TRANSFERS = 1000;
-    logic [DATA_WIDTH-1:0] value;
-    apply_reset();
-
-    for (int i = 0; i < NUM_TRANSFERS; i++) begin
-      automatic int bias = ((i / 100) % 2) ? 70 : 30;  // fill phases and drain phases
-      if ($urandom_range(0, 99) < bias) apb_xfer(1'b1, ADDR_DOUT, 16'($urandom), value);
-      else apb_xfer(1'b0, ADDR_DIN, '0, value);
-      // the scoreboard checks data and every PSLVERR
-      repeat ($urandom_range(0, 3)) @(posedge pclk);
-    end
-  endtask
-
-  // TC_008: Back-to-back APB transfers
-  task automatic tc_stress_back_to_back();
-    logic [DATA_WIDTH-1:0] rd_data;
-    apply_reset();
-    @(negedge pclk);
-    back_to_back = 1'b1;
-    for (int burst = 0; burst < 30; burst++) begin
-      for (int i = 0; i < 5; i++) write_word(16'((burst << 8) | i));
-      for (int i = 0; i < 5; i++) read_word(rd_data);
-    end
-    back_to_back = 1'b0;
-    `NOTE_CASE(expected_q.size() == 0)
-  endtask
-
-  // TC_009: Boundary conditions
-  task automatic tc_corner_cases();
-    logic [DATA_WIDTH-1:0] rd_data;
-    apply_reset();
-    for (int i = 0; i < CAPACITY; i++) write_word(16'h4000 + 16'(i));
-    settle();
-
-    // Free one slot and write at once: may wait, must not fail
-    for (int i = 0; i < 20; i++) begin
-      read_word(rd_data);
-      write_word(16'h4100 + 16'(i));
-    end
-    for (int i = 0; i < CAPACITY; i++) read_word(rd_data);
-    `NOTE_CASE(rd_data === 16'h4113)
-    try_read();
-  endtask
-
-  // TC_010: CTRL.FLUSH
-  task automatic tc_flush();
-    logic [DATA_WIDTH-1:0] value;
-    apply_reset();
-    for (int i = 0; i < 6; i++) write_word(16'h5000 + 16'(i));
-
-    write_ctrl(16'h0001);
-    apb_xfer(1'b0, ADDR_CTRL, '0, value);
-    `NOTE_CASE(value === 16'h0001)
-    try_write(16'hDEAD);
-    try_read();
-    check_stat(0, 0);
-
-    write_ctrl(16'h0000);
-    try_read();  // old data must be gone
-    write_word(16'h5A5A);
-    read_word(value);
-    `NOTE_CASE(value === 16'h5A5A)
-  endtask
-
-  // TC_011: Wrong access direction and reserved CTRL bits
-  task automatic tc_illegal_access();
-    logic [DATA_WIDTH-1:0] value;
-    apply_reset();
-
-    apb_xfer(1'b1, ADDR_STAT, 16'hFFFF, value);
-    `NOTE_CASE(last_err === 1'b1)
-    apb_xfer(1'b1, ADDR_DIN, 16'hFFFF, value);
-    `NOTE_CASE(last_err === 1'b1)
-    apb_xfer(1'b0, ADDR_DOUT, '0, value);
-    `NOTE_CASE(last_err === 1'b1)
-    check_stat(0, 0);
-
-    write_ctrl(16'hFFFE);
-    apb_xfer(1'b0, ADDR_CTRL, '0, value);
-    `NOTE_CASE(value === '0)
-  endtask
-
-  // TC_012: Several clock ratios
-  task automatic tc_clock_ratios();
-    automatic realtime p_half[4] = '{3.5ns, 5ns, 3ns, 31ns};
-    automatic realtime l_half[4] = '{5ns, 3.5ns, 31ns, 3ns};
-    logic [DATA_WIDTH-1:0] rd_data;
-
-    for (int r = 0; r < 4; r++) begin
-      stop_clocks();
-      pclk_half = p_half[r];
-      loop_half = l_half[r];
-      apply_reset();
-      try_read();
-      for (int i = 0; i < CAPACITY; i++) write_word(16'h6000 + 16'(i));
-      settle();
-      check_stat(4, 4);
-      try_write(16'hDEAD);
-      for (int i = 0; i < CAPACITY; i++) read_word(rd_data);
-      for (int i = 0; i < 20; i++) begin
-        write_word(16'h6100 + 16'(i));
-        read_word(rd_data);
-      end
-    end
-
-    stop_clocks();
-    pclk_half = 5ns;
-    loop_half = 3.5ns;
-  endtask
+  `include "tests/tc_001_reset.svh"
+  `include "tests/tc_002_single_transfer.svh"
+  `include "tests/tc_003_burst_fill_drain.svh"
+  `include "tests/tc_004_overflow.svh"
+  `include "tests/tc_005_underflow.svh"
+  `include "tests/tc_006_mid_transfer_reset.svh"
+  `include "tests/tc_007_concurrent_random.svh"
+  `include "tests/tc_008_stress_back_to_back.svh"
+  `include "tests/tc_009_corner_cases.svh"
+  `include "tests/tc_010_flush.svh"
+  `include "tests/tc_011_illegal_access.svh"
+  `include "tests/tc_012_clock_ratios.svh"
 
   // Runs all test cases in sequence
   task automatic run_all();
