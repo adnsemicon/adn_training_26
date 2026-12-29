@@ -17,6 +17,7 @@
 
 
 ----------------------------
+## Architecture- Block Diagram
 ![Architecture](apb3_cdc_fifo.svg)----------------------------
 
 ## 2. Ports
