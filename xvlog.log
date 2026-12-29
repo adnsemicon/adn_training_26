@@ -1,0 +1,15 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/projects/adn_training_26/interface/apb3_if.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/projects/adn_training_26/submodule/adn_common/source/adn_common_synchronizer.sv" into library work
+INFO: [VRFC 10-311] analyzing module adn_common_synchronizer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/projects/adn_training_26/submodule/adn_common/source/adn_common_bin_to_gray.sv" into library work
+INFO: [VRFC 10-311] analyzing module adn_common_bin_to_gray
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/projects/adn_training_26/submodule/adn_common/source/adn_common_gray_to_bin.sv" into library work
+INFO: [VRFC 10-311] analyzing module adn_common_gray_to_bin
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/projects/adn_training_26/submodule/adn_common/source/adn_common_dual_port_bram.sv" into library work
+INFO: [VRFC 10-311] analyzing module adn_common_dual_port_bram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/projects/adn_training_26/submodule/adn_common/source/adn_common_cdc_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module adn_common_cdc_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/projects/adn_training_26/source/apb3_cdc_fifo_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module apb3_cdc_fifo_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/projects/adn_training_26/testbench/tb_apb3_cdc_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_apb3_cdc_fifo

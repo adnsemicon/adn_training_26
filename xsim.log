@@ -1,0 +1,60 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Tue Dec 29 14:37:35 2026
+# Process ID         : 15570
+# Current directory  : /projects/adn_training_26
+# Command line       : xsim -source {xsim.dir/apb3_sim/xsim_script.tcl}
+# Log file           : /projects/adn_training_26/xsim.log
+# Journal file       : /projects/adn_training_26/xsim.jou
+# Running On         : dev-r5c2.dev.local
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 20.04.6 LTS
+# Processor Detail   : Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz
+# CPU Frequency      : 3200.000 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 16563 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 18711 MB
+# Available Virtual  : 12025 MB
+#-----------------------------------------------------------
+start_gui
+source xsim.dir/apb3_sim/xsim_script.tcl
+# set_param project.enableReportConfiguration 0
+# load_feature core
+# current_fileset
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2024.2/data/ip'.
+# xsim {apb3_sim} -autoloadwcfg
+Time resolution is 1 ps
+log_wave -r /; add_wave /tb_apb3_cdc_fifo/dut; run all
+PASS stat after reset
+PASS stat full
+PASS write when full
+PASS data 0
+PASS data 1
+PASS data 2
+PASS data 3
+PASS data 4
+PASS data 5
+PASS data 6
+PASS data 7
+PASS read when empty
+PASS ctrl WARL
+PASS stat during flush
+PASS write during flush
+PASS stat read only
+PASS data after flush
+ALL TESTS PASSED
+$finish called at time : 9290 ns : File "/projects/adn_training_26/testbench/tb_apb3_cdc_fifo.sv" Line 97
+save_wave_config {/projects/adn_training_26/apb3_sim.wcfg}
+add_files -fileset sim_1 -norecurse /projects/adn_training_26/apb3_sim.wcfg
+set_property xsim.view /projects/adn_training_26/apb3_sim.wcfg [get_filesets sim_1]
+close_sim
+INFO: [Simtcl 6-16] Simulation closed
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 14:39:14 2026...

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="apb3_sim.wdb" id="1">
+         <top_modules>
+            <top_module name="tb_apb3_cdc_fifo" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="9,289,996 ps"></ZoomStartTime>
+      <ZoomEndTime time="9,290,001 ps"></ZoomEndTime>
+      <Cursor1Time time="9,290,000 ps"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="276"></NameColumnWidth>
+      <ValueColumnWidth column_width="120"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="28" />
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/pclk">
+      <obj_property name="ElementShortName">pclk</obj_property>
+      <obj_property name="ObjectShortName">pclk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/presetn">
+      <obj_property name="ElementShortName">presetn</obj_property>
+      <obj_property name="ObjectShortName">presetn</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/clk2">
+      <obj_property name="ElementShortName">clk2</obj_property>
+      <obj_property name="ObjectShortName">clk2</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/rst2_n">
+      <obj_property name="ElementShortName">rst2_n</obj_property>
+      <obj_property name="ObjectShortName">rst2_n</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/psel">
+      <obj_property name="ElementShortName">psel</obj_property>
+      <obj_property name="ObjectShortName">psel</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/penable">
+      <obj_property name="ElementShortName">penable</obj_property>
+      <obj_property name="ObjectShortName">penable</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/pwrite">
+      <obj_property name="ElementShortName">pwrite</obj_property>
+      <obj_property name="ObjectShortName">pwrite</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_apb3_cdc_fifo/dut/paddr">
+      <obj_property name="ElementShortName">paddr[1:0]</obj_property>
+      <obj_property name="ObjectShortName">paddr[1:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_apb3_cdc_fifo/dut/pwdata">
+      <obj_property name="ElementShortName">pwdata[15:0]</obj_property>
+      <obj_property name="ObjectShortName">pwdata[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_apb3_cdc_fifo/dut/prdata">
+      <obj_property name="ElementShortName">prdata[15:0]</obj_property>
+      <obj_property name="ObjectShortName">prdata[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/pready">
+      <obj_property name="ElementShortName">pready</obj_property>
+      <obj_property name="ObjectShortName">pready</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/pslverr">
+      <obj_property name="ElementShortName">pslverr</obj_property>
+      <obj_property name="ObjectShortName">pslverr</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/flush">
+      <obj_property name="ElementShortName">flush</obj_property>
+      <obj_property name="ObjectShortName">flush</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/arst_n">
+      <obj_property name="ElementShortName">arst_n</obj_property>
+      <obj_property name="ObjectShortName">arst_n</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/clk2_ok">
+      <obj_property name="ElementShortName">clk2_ok</obj_property>
+      <obj_property name="ObjectShortName">clk2_ok</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/fifo_ok">
+      <obj_property name="ElementShortName">fifo_ok</obj_property>
+      <obj_property name="ObjectShortName">fifo_ok</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/access">
+      <obj_property name="ElementShortName">access</obj_property>
+      <obj_property name="ObjectShortName">access</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/wr_ready">
+      <obj_property name="ElementShortName">wr_ready</obj_property>
+      <obj_property name="ObjectShortName">wr_ready</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/rd_valid">
+      <obj_property name="ElementShortName">rd_valid</obj_property>
+      <obj_property name="ObjectShortName">rd_valid</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/push">
+      <obj_property name="ElementShortName">push</obj_property>
+      <obj_property name="ObjectShortName">push</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/pop">
+      <obj_property name="ElementShortName">pop</obj_property>
+      <obj_property name="ObjectShortName">pop</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/lb_valid">
+      <obj_property name="ElementShortName">lb_valid</obj_property>
+      <obj_property name="ObjectShortName">lb_valid</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_apb3_cdc_fifo/dut/lb_ready">
+      <obj_property name="ElementShortName">lb_ready</obj_property>
+      <obj_property name="ObjectShortName">lb_ready</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_apb3_cdc_fifo/dut/lb_data">
+      <obj_property name="ElementShortName">lb_data[15:0]</obj_property>
+      <obj_property name="ObjectShortName">lb_data[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_apb3_cdc_fifo/dut/rd_data">
+      <obj_property name="ElementShortName">rd_data[15:0]</obj_property>
+      <obj_property name="ObjectShortName">rd_data[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_apb3_cdc_fifo/dut/count_out">
+      <obj_property name="ElementShortName">count_out[2:0]</obj_property>
+      <obj_property name="ObjectShortName">count_out[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_apb3_cdc_fifo/dut/count_in">
+      <obj_property name="ElementShortName">count_in[2:0]</obj_property>
+      <obj_property name="ObjectShortName">count_in[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_apb3_cdc_fifo/dut/count">
+      <obj_property name="ElementShortName">count[3:0]</obj_property>
+      <obj_property name="ObjectShortName">count[3:0]</obj_property>
+   </wvobject>
+</wave_config>

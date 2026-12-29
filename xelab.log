@@ -1,0 +1,22 @@
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vivado/2024.2/bin/unwrapped/lnx64.o/xelab tb_apb3_cdc_fifo -timescale 1ns/1ps -debug typical -s apb3_sim 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.apb3_if_default
+Compiling module work.adn_common_synchronizer
+Compiling module work.adn_common_dual_port_bram(DATA_W...
+Compiling module work.adn_common_bin_to_gray(WIDTH=3)
+Compiling module work.adn_common_gray_to_bin(WIDTH=3)
+Compiling module work.adn_common_synchronizer(WIDTH=3,...
+Compiling module work.adn_common_synchronizer(WIDTH=3)
+Compiling module work.adn_common_cdc_fifo(DATA_WIDTH=1...
+Compiling module work.apb3_cdc_fifo_top
+Compiling module work.tb_apb3_cdc_fifo
+Built simulation snapshot apb3_sim

@@ -52,6 +52,11 @@ module tb_apb3_cdc_fifo;
   task automatic settle(); repeat (60) @(posedge pclk); endtask
 
   initial begin
+    $dumpfile("tb_apb3_cdc_fifo.vcd");
+    $dumpvars(0, tb_apb3_cdc_fifo);
+  end
+
+  initial begin
     apb.psel = 0; apb.penable = 0; apb.pwrite = 0; apb.paddr = 0; apb.pwdata = 0;
     repeat (10) @(posedge pclk);
     presetn = 1; rst2_n = 1;
@@ -91,4 +96,6 @@ module tb_apb3_cdc_fifo;
     else $display("%0d TEST(S) FAILED", errors);
     $finish;
   end
+
+
 endmodule

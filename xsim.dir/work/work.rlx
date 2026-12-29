@@ -1,0 +1,14 @@
+0.7
+2020.2
+Nov  8 2024
+22:36:55
+/projects/adn_training_26/include/apb3_regs.svh,1798518153,verilog,,,,,,,,,,,,
+/projects/adn_training_26/interface/apb3_if.sv,1798518268,systemVerilog,,/projects/adn_training_26/submodule/adn_common/source/adn_common_synchronizer.sv,,apb3_if,,,include;submodule/adn_common/include,,,,,
+/projects/adn_training_26/source/apb3_cdc_fifo_top.sv,1798521264,systemVerilog,,/projects/adn_training_26/testbench/tb_apb3_cdc_fifo.sv,/projects/adn_training_26/include/apb3_regs.svh,apb3_cdc_fifo_top,,,include;submodule/adn_common/include,,,,,
+/projects/adn_training_26/submodule/adn_common/include/adn_common_synth_directives.svh,1798113372,verilog,,,,,,,,,,,,
+/projects/adn_training_26/submodule/adn_common/source/adn_common_bin_to_gray.sv,1798113372,systemVerilog,,/projects/adn_training_26/submodule/adn_common/source/adn_common_gray_to_bin.sv,,adn_common_bin_to_gray,,,include;submodule/adn_common/include,,,,,
+/projects/adn_training_26/submodule/adn_common/source/adn_common_cdc_fifo.sv,1798113372,systemVerilog,,/projects/adn_training_26/source/apb3_cdc_fifo_top.sv,,adn_common_cdc_fifo,,,include;submodule/adn_common/include,,,,,
+/projects/adn_training_26/submodule/adn_common/source/adn_common_dual_port_bram.sv,1798113372,systemVerilog,,/projects/adn_training_26/submodule/adn_common/source/adn_common_cdc_fifo.sv,,adn_common_dual_port_bram,,,include;submodule/adn_common/include,,,,,
+/projects/adn_training_26/submodule/adn_common/source/adn_common_gray_to_bin.sv,1798113372,systemVerilog,,/projects/adn_training_26/submodule/adn_common/source/adn_common_dual_port_bram.sv,,adn_common_gray_to_bin,,,include;submodule/adn_common/include,,,,,
+/projects/adn_training_26/submodule/adn_common/source/adn_common_synchronizer.sv,1798113373,systemVerilog,,/projects/adn_training_26/submodule/adn_common/source/adn_common_bin_to_gray.sv,/projects/adn_training_26/submodule/adn_common/include/adn_common_synth_directives.svh,adn_common_synchronizer,,,include;submodule/adn_common/include,,,,,
+/projects/adn_training_26/testbench/tb_apb3_cdc_fifo.sv,1798531175,systemVerilog,,,/projects/adn_training_26/include/apb3_regs.svh,tb_apb3_cdc_fifo,,,include;submodule/adn_common/include,,,,,

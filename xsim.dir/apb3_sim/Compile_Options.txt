@@ -1,0 +1,1 @@
+"tb_apb3_cdc_fifo" -timescale "1ns/1ps" -debug "typical" -s "apb3_sim" 
