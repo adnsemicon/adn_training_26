@@ -1,8 +1,9 @@
 # Some Text
 
 ## SOURCE
+[`adn_apb3_cdc_fifo_loopback`](document/source/adn_apb3_cdc_fifo_loopback.md)
+[`adn_common_cdc_fifo`](document/source/adn_common_cdc_fifo.md)
 [`dummy_rtl`](document/source/dummy_rtl.md)
-[`document/source/register_map.md)
 
 [`adn_common_address_decoder`](https://github.com/adnsemicon/adn_common/blob/main/document/source/adn_common_address_decoder.md)
 [`adn_common_bin_to_gray`](https://github.com/adnsemicon/adn_common/blob/main/document/source/adn_common_bin_to_gray.md)
