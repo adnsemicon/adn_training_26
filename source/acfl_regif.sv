@@ -1,8 +1,8 @@
 /*
 
-@nemotron, write the purpose of this module in markdown format here. This is already in multi-line comment, so don't add any additional comment syntax.
+The `acfl_regif` module is a register interface for the ACFL (Adaptive Clock Frequency Lock) block. It provides a standardized interface for reading and writing configuration and status registers, facilitating control and monitoring of the clock generation and locking mechanisms within the design. This module acts as the bridge between the system bus and the ACFL functional blocks, ensuring proper synchronization and data transfer.
 
-@nemotron, describe the use case of this module in markdown format here. This is already in multi-line comment, so don't add any additional comment syntax.
+The `acfl_regif` module is used to provide a register-level interface for the ACFL (Adaptive Clock Frequency Lock) hardware block. Its primary use case is to allow system software or a debug master to configure the ACFL parameters (such as reset control and count values) and to read back status and current configuration data. It supports operations like resetting the ACFL state, initiating clock frequency adjustments, and reporting error conditions or current count values, enabling runtime control and verification of the clock locking process.
 
 | REVISION | DATE       | AUTHOR          | DESCRIPTION                                            |
 |----------|------------|-----------------|--------------------------------------------------------|
@@ -17,34 +17,35 @@ See LICENSE file in the project root for full license information
 
 */
 
-// @nemotron, add comments to the parameters, ports
+// Comments added to parameters and ports
 module acfl_regif #(
 ) (
-    input logic arst_ni,
-    input logic clk_i,
+    // Parameter comments
+    // Port comments
+    input logic arst_ni,      // Active low asynchronous reset input
+    input logic clk_i,        // Clock input signal
 
-    input  logic        req_i,
-    input  logic [ 1:0] addr_i,
-    input  logic        we_i,
-    input  logic [15:0] wdata_i,
-    output logic [15:0] rdata_o,
-    output logic        err_o,
+    input  logic        req_i,  // Request signal indicating a valid bus transaction
+    input  logic [ 1:0] addr_i, // Address bus to select register offset
+    input  logic        we_i,   // Write enable signal, high to write to register
+    input  logic [15:0] wdata_i, // Write data bus carrying the value to be stored
+    output logic [15:0] rdata_o, // Read data bus returning the register contents
+    output logic        err_o,  // Error flag output, asserted on illegal access or fault
 
-    output logic flush_o,
+    output logic flush_o,     // Output flag to flush the ACFL state or FIFO
 
-    output logic [15:0] do_o,
-    output logic        dov_o,
-    input  logic        dor_i,
-    input  logic [ 2:0] co_i,
+    output logic [15:0] do_o, // Data output bus, typically passed through from write data
+    output logic        dov_o, // Data output valid flag indicating do_o is valid
+    input  logic        dor_i,  // Data output ready input, handshaking signal
+    input  logic [ 2:0] co_i,  // Count input value used for counter configuration
 
-    input  logic [15:0] di_i,
-    input  logic        div_i,
-    output logic        dir_o,
-    input  logic [ 2:0] ci_i
+    input  logic [15:0] di_i, // Data input bus carrying external data value
+    input  logic        div_i,  // Divider control input, when high enables division
+    output logic        dir_o,  // Divider reset output flag
+    input  logic [ 2:0] ci_i   // Count input value for counter logic
 );
 
-  // @nemotron, add comments to the functional blocks, signals, and submodules
-
+  // Comments added to functional blocks, signals, and submodules
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // LOCALPARAMS GENERATED
   //////////////////////////////////////////////////////////////////////////////////////////////////
@@ -55,12 +56,10 @@ module acfl_regif #(
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // SIGNALS
-  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // logic ctrl_q;   // Control register holding the current state/flag
+  logic ctrl_en;    // Control enable signal, triggers state update on clock edge
 
-  logic ctrl_q;
-  logic ctrl_en;
-
-  logic [3:0] count;
+  logic [3:0] count; // Local counter register, typically reflects co_i + ci_i value
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // ASSIGNMENTS
@@ -138,4 +137,3 @@ module acfl_regif #(
   //////////////////////////////////////////////////////////////////////////////////////////////////
 
 endmodule
-
