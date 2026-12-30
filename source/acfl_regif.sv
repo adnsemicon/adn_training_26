@@ -1,0 +1,141 @@
+/*
+
+@nemotron, write the purpose of this module in markdown format here. This is already in multi-line comment, so don't add any additional comment syntax.
+
+@nemotron, describe the use case of this module in markdown format here. This is already in multi-line comment, so don't add any additional comment syntax.
+
+| REVISION | DATE       | AUTHOR          | DESCRIPTION                                            |
+|----------|------------|-----------------|--------------------------------------------------------|
+| 0.1      | 2026-12-30 | Foez Ahmed | Initial version                                        |
+| 1.0      | 2026-12-30 | Foez Ahmed | Stable release                                         |
+
+Author : Foez Ahmed (foez.official@gmail.com)
+This file is part of adnsemicon/adn_training_26
+Copyright (c) 2026 ADN Semiconductors
+Licensed under the MIT License
+See LICENSE file in the project root for full license information
+
+*/
+
+// @nemotron, add comments to the parameters, ports
+module acfl_regif #(
+) (
+    input logic arst_ni,
+    input logic clk_i,
+
+    input  logic        req_i,
+    input  logic [ 1:0] addr_i,
+    input  logic        we_i,
+    input  logic [15:0] wdata_i,
+    output logic [15:0] rdata_o,
+    output logic        err_o,
+
+    output logic flush_o,
+
+    output logic [15:0] do_o,
+    output logic        dov_o,
+    input  logic        dor_i,
+    input  logic [ 2:0] co_i,
+
+    input  logic [15:0] di_i,
+    input  logic        div_i,
+    output logic        dir_o,
+    input  logic [ 2:0] ci_i
+);
+
+  // @nemotron, add comments to the functional blocks, signals, and submodules
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // LOCALPARAMS GENERATED
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // TYPEDEFS
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // SIGNALS
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  logic ctrl_q;
+  logic ctrl_en;
+
+  logic [3:0] count;
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // ASSIGNMENTS
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  always_comb begin
+    case ({
+      we_i, addr_i
+    })
+      'b000, 'b001, 'b100: err_o = '0;
+      'b011:               err_o = ~div_i;
+      'b110:               err_o = ~dor_i;
+      default:             err_o = '1;
+    endcase
+  end
+
+  always_comb count = co_i + ci_i;
+
+  always_comb flush_o = ctrl_q;
+
+  always_comb begin
+    case (addr_i)
+      'd0:     rdata_o = {'0, ctrl_q};
+      'd1:     rdata_o = {'0, ci_i, co_i, count};
+      'd2:     rdata_o = wdata_i;
+      default: rdata_o = di_i;
+    endcase
+  end
+
+  always_comb begin
+    ctrl_en = '0;
+    dir_o   = '0;
+    dov_o   = '0;
+    case (addr_i)
+      'd0: ctrl_en = req_i & we_i;
+      'd3: dir_o = req_i & ~we_i;
+      'd2: dov_o = req_i & we_i;
+      default: begin
+      end
+    endcase
+  end
+
+  always_comb do_o = wdata_i;
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // SUBMODULES
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // SEQUENTIALS
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  always_ff @(posedge clk_i or negedge arst_ni) begin
+    if (~arst_ni) begin
+      ctrl_q <= '0;
+    end else if (ctrl_en) begin
+      ctrl_q <= wdata_i[0];
+    end
+  end
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // INITIAL CHECKS
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // METHODS
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // ASSERTIONS
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  // INITIAL CHECKS
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+endmodule
+
