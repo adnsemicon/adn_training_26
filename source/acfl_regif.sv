@@ -1,13 +1,15 @@
 /*
 
-The `acfl_regif` module is a register interface for the ACFL (Adaptive Clock Frequency Lock) block. It provides a standardized interface for reading and writing configuration and status registers, facilitating control and monitoring of the clock generation and locking mechanisms within the design. This module acts as the bridge between the system bus and the ACFL functional blocks, ensuring proper synchronization and data transfer.
-
-The `acfl_regif` module is used to provide a register-level interface for the ACFL (Adaptive Clock Frequency Lock) hardware block. Its primary use case is to allow system software or a debug master to configure the ACFL parameters (such as reset control and count values) and to read back status and current configuration data. It supports operations like resetting the ACFL state, initiating clock frequency adjustments, and reporting error conditions or current count values, enabling runtime control and verification of the clock locking process.
+The `acfl_regif` module is a register interface for the ACFL (APB CDC FIFO Loopback) block. It
+provides a standardized interface for reading and writing configuration and status registers,
+facilitating control and monitoring status mechanisms within the design. This module acts as the
+bridge between the system bus and the ACFL functional blocks, ensuring proper synchronization and
+data transfer.
 
 | REVISION | DATE       | AUTHOR          | DESCRIPTION                                            |
 |----------|------------|-----------------|--------------------------------------------------------|
-| 0.1      | 2026-12-30 | Foez Ahmed | Initial version                                        |
-| 1.0      | 2026-12-30 | Foez Ahmed | Stable release                                         |
+| 0.1      | 2026-12-30 | Foez Ahmed      | Initial version                                        |
+| 1.0      | 2026-12-30 | Foez Ahmed      | Stable release                                         |
 
 Author : Foez Ahmed (foez.official@gmail.com)
 This file is part of adnsemicon/adn_training_26
@@ -17,49 +19,36 @@ See LICENSE file in the project root for full license information
 
 */
 
-// Comments added to parameters and ports
-module acfl_regif #(
-) (
-    // Parameter comments
-    // Port comments
-    input logic arst_ni,      // Active low asynchronous reset input
-    input logic clk_i,        // Clock input signal
+module acfl_regif (
+    input logic arst_ni,  // Active low asynchronous reset input
+    input logic clk_i,    // Clock input signal
 
-    input  logic        req_i,  // Request signal indicating a valid bus transaction
-    input  logic [ 1:0] addr_i, // Address bus to select register offset
-    input  logic        we_i,   // Write enable signal, high to write to register
-    input  logic [15:0] wdata_i, // Write data bus carrying the value to be stored
-    output logic [15:0] rdata_o, // Read data bus returning the register contents
-    output logic        err_o,  // Error flag output, asserted on illegal access or fault
+    input  logic        req_i,    // Request signal indicating a valid bus transaction
+    input  logic [ 1:0] addr_i,   // Address bus to select register offset
+    input  logic        we_i,     // Write enable signal, high to write to register
+    input  logic [15:0] wdata_i,  // Write data bus carrying the value to be stored
+    output logic [15:0] rdata_o,  // Read data bus returning the register contents
+    output logic        err_o,    // Error flag output, asserted on illegal access or fault
 
-    output logic flush_o,     // Output flag to flush the ACFL state or FIFO
-
-    output logic [15:0] do_o, // Data output bus, typically passed through from write data
-    output logic        dov_o, // Data output valid flag indicating do_o is valid
-    input  logic        dor_i,  // Data output ready input, handshaking signal
-    input  logic [ 2:0] co_i,  // Count input value used for counter configuration
-
-    input  logic [15:0] di_i, // Data input bus carrying external data value
-    input  logic        div_i,  // Divider control input, when high enables division
-    output logic        dir_o,  // Divider reset output flag
-    input  logic [ 2:0] ci_i   // Count input value for counter logic
+    output logic [15:0] do_o,     // Data output bus, typically passed through from write data
+    output logic        dov_o,    // Data output valid flag indicating do_o is valid
+    input  logic        dor_i,    // Data output ready input, handshaking signal
+    input  logic [ 2:0] co_i,     // Count input value used for counter configuration
+    output logic        flush_o,  // Output flag to flush the ACFL state or FIFO
+    input  logic [15:0] di_i,     // Data input bus carrying external data value
+    input  logic        div_i,    // Divider control input, when high enables division
+    output logic        dir_o,    // Divider reset output flag
+    input  logic [ 2:0] ci_i      // Count input value for counter logic
 );
-
-  // Comments added to functional blocks, signals, and submodules
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-  // LOCALPARAMS GENERATED
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-  // TYPEDEFS
-  //////////////////////////////////////////////////////////////////////////////////////////////////
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // SIGNALS
-  // logic ctrl_q;   // Control register holding the current state/flag
-  logic ctrl_en;    // Control enable signal, triggers state update on clock edge
+  //////////////////////////////////////////////////////////////////////////////////////////////////
 
-  logic [3:0] count; // Local counter register, typically reflects co_i + ci_i value
+  logic ctrl_q;  // Control register holding the current state/flag
+  logic ctrl_en;  // Control enable signal, triggers state update on clock edge
+
+  logic [3:0] count;  // Local counter register, typically reflects co_i + ci_i value
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // ASSIGNMENTS
@@ -105,10 +94,6 @@ module acfl_regif #(
   always_comb do_o = wdata_i;
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
-  // SUBMODULES
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////
   // SEQUENTIALS
   //////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -119,21 +104,5 @@ module acfl_regif #(
       ctrl_q <= wdata_i[0];
     end
   end
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-  // INITIAL CHECKS
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-  // METHODS
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-  // ASSERTIONS
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////////////
-  // INITIAL CHECKS
-  //////////////////////////////////////////////////////////////////////////////////////////////////
 
 endmodule
