@@ -21,14 +21,14 @@ _None_
 |clk2_i|input|logic||Clock signal for clock domain 2|
 |arst_ni|input|logic||Asynchronous reset, active low|
 |clk_i|input|logic||Main clock signal|
-|psel_i|input|logic||Peripheral select signal|
-|penable_i|input|logic||Peripheral enable signal|
-|paddr_i|input|logic [ 1:0]||Parameter: Address bus (2-bit)|
-|pwrite_i|input|logic||Parameter: Write enable signal|
-|pwdata_i|input|logic [15:0]||Parameter: Write data bus (16-bit)|
-|pready_o|output|logic||Parameter: Ready output signal|
-|prdata_o|output|logic [15:0]||Parameter: Read data bus (16-bit)|
-|pslverr_o|output|logic||Parameter: Slave error output signal|
+|psel_i|input|logic||Select signal|
+|penable_i|input|logic||Enable signal|
+|paddr_i|input|logic [ 1:0]||Address bus (2-bit)|
+|pwrite_i|input|logic||Write enable signal|
+|pwdata_i|input|logic [15:0]||Write data bus (16-bit)|
+|pready_o|output|logic||Ready output signal|
+|prdata_o|output|logic [15:0]||Read data bus (16-bit)|
+|pslverr_o|output|logic||Slave error output signal|
 
 
 ## Description
