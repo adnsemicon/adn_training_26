@@ -19,7 +19,4 @@ sm_update adn_common
 sm_update adn_uart
 
 cp -r submodule/adn_common/.github .
-
 cp submodule/adn_common/Makefile .
-
-
